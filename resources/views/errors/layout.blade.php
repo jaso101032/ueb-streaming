@@ -49,7 +49,6 @@
 <main>
     <img class="mascot" src="{{ asset('images/brand/mascota-ueb.webp') }}" alt="Mascota de la UEB" width="180" height="350">
     <section>
-        <img class="logo" src="{{ asset('images/brand/uebtv-logo-transparent.webp') }}" alt="UEBTV">
         <span class="code">Error {{ $code }}</span>
         <h1>{{ $title }}</h1>
         <p>{{ $text }}</p>
