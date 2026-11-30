@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ProgramDrawer } from "../components/ScheduledStudio";
+import VideoAnalytics from "./VideoAnalytics";
 import {
     Action,
     Feedback,
@@ -167,7 +168,7 @@ function MediaPreview({ event: e }) {
                     {quality && <li><VdIcon name="film" />{quality}</li>}
                 </ul>
                 <div className="vd-media__actions">
-                    {e.analyticsUrl && e.previewUrl && <a className="pg-btn" href={e.analyticsUrl}><VdIcon name="chart" />Estadísticas</a>}
+                    {e.analyticsUrl && e.previewUrl && <VideoAnalytics url={e.analyticsUrl} title={e.title} />}
                     {e.downloadUrl && <a className="pg-btn" href={e.downloadUrl}><VdIcon name="download" />Descargar MP4</a>}
                     {!e.previewUrl && e.videoUrl && <a className="pg-btn" href={e.url} target="_blank" rel="noopener"><VdIcon name="play" />Ver video</a>}
                 </div>
