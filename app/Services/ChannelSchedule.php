@@ -65,7 +65,11 @@ class ChannelSchedule
         if ($video->processing_status !== 'ready') return ['state' => $video->processing_status === 'failed' ? 'failed' : 'processing', 'position' => 0, 'duration' => $video->duration, 'server_time' => now()->toIso8601String()];
         // Video del catálogo: disponible a demanda en cuanto está listo.
         if ($video->isCatalogOnly()) return ['state' => 'ended', 'position' => 0, 'duration' => $video->duration, 'server_time' => now()->toIso8601String()];
-        $item = $this->timeline()[$video->evento_id] ?? ['state' => 'cancelled', 'position' => 0, 'duration' => $video->duration, 'server_time' => now()->toIso8601String()];
+        $fallback = 'cancelled';
+        // Fuera de la señal por no tener autorización de difusión vigente: no está cancelado.
+        $event = $video->evento;
+        if ($event && ! $event->trashed() && $event->estado !== 'cancelado' && ! $event->hasValidAuthorization()) $fallback = 'unauthorized';
+        $item = $this->timeline()[$video->evento_id] ?? ['state' => $fallback, 'position' => 0, 'duration' => $video->duration, 'server_time' => now()->toIso8601String()];
         unset($item['event']);
 
         return $item;

@@ -71,6 +71,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/mis-notificaciones', [AudienceNotificationController::class, 'index'])->middleware('throttle:60,1')->name('notifications.index');
     Route::put('/mis-notificaciones/preferencias', [AudienceNotificationController::class, 'preferences'])->middleware('throttle:20,1')->name('notifications.preferences');
+    Route::patch('/mis-notificaciones/leer-todas', [AudienceNotificationController::class, 'readAll'])->middleware('throttle:20,1')->name('notifications.read_all');
     Route::patch('/mis-notificaciones/{id}/leer', [AudienceNotificationController::class, 'read'])->middleware('throttle:60,1')->name('notifications.read');
     Route::post('/mis-notificaciones/push', [AudienceNotificationController::class, 'subscribe'])->middleware('throttle:10,1')->name('notifications.push.subscribe');
     Route::delete('/mis-notificaciones/push', [AudienceNotificationController::class, 'unsubscribe'])->middleware('throttle:10,1')->name('notifications.push.unsubscribe');

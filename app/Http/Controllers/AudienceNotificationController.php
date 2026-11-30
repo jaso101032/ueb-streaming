@@ -45,6 +45,12 @@ class AudienceNotificationController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    public function readAll(Request $request)
+    {
+        $request->user()->unreadNotifications()->update(['read_at' => now()]);
+        return response()->json(['ok' => true, 'unread' => 0]);
+    }
+
     public function subscribe(Request $request)
     {
         abort_unless(filled(config('audience_notifications.vapid_public_key')) && filled(config('audience_notifications.vapid_private_key')), 503);

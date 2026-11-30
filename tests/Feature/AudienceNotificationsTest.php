@@ -64,6 +64,21 @@ class AudienceNotificationsTest extends TestCase
         $this->assertNotNull(DB::table('notifications')->where('id', $id)->value('read_at'));
     }
 
+    public function test_user_marks_all_own_notifications_as_read(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $row = fn (User $user) => ['id' => (string) \Illuminate\Support\Str::uuid(), 'type' => 'aviso', 'notifiable_type' => User::class,
+            'notifiable_id' => $user->id, 'data' => json_encode(['title' => 'Aviso', 'url' => '/senal']), 'read_at' => null, 'created_at' => now(), 'updated_at' => now()];
+        DB::table('notifications')->insert([$row($owner), $row($owner), $row($other)]);
+
+        $this->patchJson(route('notifications.read_all'))->assertUnauthorized();
+        $this->actingAs($owner)->patchJson(route('notifications.read_all'))->assertOk()->assertJsonPath('unread', 0);
+        $this->actingAs($owner)->getJson(route('notifications.index'))->assertJsonPath('unread', 0);
+        // Solo marca las del usuario, nunca las de otra cuenta.
+        $this->assertSame(1, DB::table('notifications')->where('notifiable_id', $other->id)->whereNull('read_at')->count());
+    }
+
     public function test_push_endpoint_is_restricted_and_revoked_on_logout(): void
     {
         config(['audience_notifications.vapid_public_key' => 'test-public', 'audience_notifications.vapid_private_key' => 'test-private']);

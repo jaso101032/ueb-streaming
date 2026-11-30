@@ -75,6 +75,7 @@ const stateLabels = {
     ready: "Lista para emitir",
     failed: "Error de conversión",
     cancelled: "Cancelado",
+    unauthorized: "Pendiente de autorización",
     paused: "Pausado por directo",
 };
 
