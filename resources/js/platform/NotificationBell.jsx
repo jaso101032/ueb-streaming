@@ -103,6 +103,17 @@ export default function NotificationBell({ urls, csrf }) {
         finally { setBusy(false); }
     }
 
+    async function readAll() {
+        if (!urls.readAll || !data.unread) return;
+        const previous = data;
+        setBusy(true); setError("");
+        const now = new Date().toISOString();
+        setData((current) => ({ ...current, unread: 0, items: current.items.map((item) => item.read_at ? item : { ...item, read_at: now }) }));
+        try { await mutation(urls.readAll, "PATCH", {}); }
+        catch (failure) { setData(previous); setError(failure.message); }
+        finally { setBusy(false); }
+    }
+
     async function read(item) {
         if (!item.read_at) {
             try { await mutation(`${urls.readBase}/${item.id}/leer`, "PATCH", {}); }
@@ -122,6 +133,9 @@ export default function NotificationBell({ urls, csrf }) {
                     ? <button type="button" className="nt-icon-btn" onClick={() => setView("list")} aria-label="Volver a las notificaciones"><NIcon d="M15 5l-7 7 7 7" /></button>
                     : null}
                 <h2>{view === "settings" ? "Ajustes" : "Notificaciones"}</h2>
+                {view === "list" && data.unread > 0 && urls.readAll && <button type="button" className="nt-icon-btn" onClick={readAll} disabled={busy} aria-label="Marcar todas como leídas" title="Marcar todas como leídas">
+                    <NIcon d="M2 12.5l4.5 4.5L15 8.5M9.5 17l1 1L22 6.5" />
+                </button>}
                 {view === "list" && <button type="button" className="nt-icon-btn" onClick={() => setView("settings")} aria-label="Ajustes de notificaciones" title="Ajustes">
                     <NIcon><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></NIcon>
                 </button>}

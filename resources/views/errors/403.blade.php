@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 403, 'title' => 'No tienes acceso a esta página', 'text' => 'Esta sección es solo para cuentas con permiso. Si crees que deberías verla, inicia sesión con la cuenta correcta o pide acceso al administrador.', 'back' => true])

@@ -24,7 +24,7 @@
                 'day' => $event->fecha_inicio->format('d'), 'month' => $event->fecha_inicio->format('m / Y'),
                 'time' => $event->fecha_inicio->format('H:i'), 'minutes' => ceil($event->scheduledVideo->duration / 60),
                 'estimatedStart' => $timeline[$event->id]['starts_at'] ?? null,
-                'state' => $event->scheduledVideo->processing_status !== 'ready' ? $event->scheduledVideo->processing_status : ($timeline[$event->id]['state'] ?? 'cancelled'),
+                'state' => $event->scheduledVideo->processing_status !== 'ready' ? $event->scheduledVideo->processing_status : ($timeline[$event->id]['state'] ?? ($event->estado !== 'cancelado' && ! $event->hasValidAuthorization() ? 'unauthorized' : 'cancelled')),
                 'progress' => $event->scheduledVideo->processing_progress,
                 'error' => $event->scheduledVideo->processing_error,
                 'retryUrl' => route('admin.scheduled.retry', $event),

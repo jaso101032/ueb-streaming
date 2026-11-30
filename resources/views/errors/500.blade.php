@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 500, 'title' => 'Algo salió mal', 'text' => 'Tuvimos un problema al cargar esta página. Inténtalo de nuevo en unos minutos; si continúa, avisa al equipo de UEBTV.', 'back' => true])

@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 404, 'title' => 'Video o página no disponible', 'text' => 'Lo que buscas no existe, fue retirado o todavía no está publicado. Puedes buscar otros eventos en el catálogo.', 'back' => true])

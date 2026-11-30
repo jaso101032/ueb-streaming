@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 405, 'title' => 'Esta acción no está permitida', 'text' => 'La página no admite esa operación. Vuelve e inténtalo desde los botones de la plataforma.', 'back' => true])

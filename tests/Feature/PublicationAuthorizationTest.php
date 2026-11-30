@@ -120,4 +120,19 @@ class PublicationAuthorizationTest extends TestCase
             'autorizacion_responsable' => 'X', 'autorizacion_referencia' => 'Y', 'autorizacion_fecha' => now()->toDateString(),
         ])->assertForbidden();
     }
+
+    public function test_scheduled_video_without_authorization_is_pending_not_cancelled(): void
+    {
+        $event = $this->event($this->none(), ['fecha_inicio' => now()->subMinute()]);
+        $event->scheduledVideo()->create(['path' => 'scheduled-videos/sin-autorizacion.mp4', 'duration' => 600]);
+
+        // No sale al aire y la sala lo explica como pendiente de autorización.
+        $this->get(route('scheduled.state', $event))->assertOk()->assertJsonPath('state', 'unauthorized');
+
+        $event->update(['autorizacion_responsable' => 'Rectorado', 'autorizacion_referencia' => 'Oficio 1', 'autorizacion_fecha' => now()->toDateString()]);
+        $this->get(route('scheduled.state', $event))->assertOk()->assertJsonPath('state', 'playing');
+
+        $event->update(['estado' => 'cancelado']);
+        $this->get(route('scheduled.state', $event))->assertOk()->assertJsonPath('state', 'cancelled');
+    }
 }
