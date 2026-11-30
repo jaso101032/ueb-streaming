@@ -820,8 +820,3 @@ html body .vd .subtitle-form__actions :is(.studio-button, .studio-button-soft):h
 .vd-auth__form input:focus-visible { outline:3px solid var(--pg-accent); outline-offset:1px; }
 .vd-auth__dates { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 @media (max-width: 420px) { .vd-auth__dates { grid-template-columns:1fr; } }
-.vd .subtitle-form__upload { display:grid; gap:8px; margin-top:10px; padding-top:12px; border-top:1px solid var(--pg-border); }
-.vd .subtitle-form__upload label { font-size:13px; font-weight:700; color:var(--pg-text); }
-.vd .subtitle-form__upload label small { font-weight:500; color:var(--pg-muted, inherit); }
-.vd .subtitle-form__upload input[type="file"] { font-size:13px; max-width:100%; }
-html body .vd .subtitle-form__upload .studio-button-soft { justify-self:start; display:inline-flex; align-items:center; height:36px; padding:0 14px; border:1px solid var(--pg-border); border-radius:999px; background:var(--pg-surface); color:var(--pg-accent); font-size:13px; font-weight:700; }

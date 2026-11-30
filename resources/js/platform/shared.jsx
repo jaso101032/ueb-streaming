@@ -201,7 +201,6 @@ const SUB_ICONS = {
 };
 /** Subtítulos automáticos (Whisper) de un video almacenado: estado, generar y quitar. */
 export function SubtitleForm({ subtitles }) {
-    const inputId = useId();
     if (!subtitles) return null;
     const { present, source, status, progress, error } = subtitles;
     const working = !present && (status === "pending" || status === "processing");
@@ -242,17 +241,6 @@ export function SubtitleForm({ subtitles }) {
                     </Action>
                 )}
             </div>
-            {subtitles.uploadUrl && (
-                <form className="subtitle-form__upload" method="POST" action={subtitles.uploadUrl} encType="multipart/form-data">
-                    <Token />
-                    <label htmlFor={inputId}>
-                        {present ? "Reemplazar por un archivo propio" : "Subir un archivo propio"}
-                        <small> · .vtt o .srt, máximo 1 MB</small>
-                    </label>
-                    <input id={inputId} name="subtitles" type="file" accept=".vtt,.srt" required />
-                    <button className="studio-button studio-button-soft">{present ? "Reemplazar" : "Subir subtítulos"}</button>
-                </form>
-            )}
         </div>
     );
 }
